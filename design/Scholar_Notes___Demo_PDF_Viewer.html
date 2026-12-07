@@ -1,0 +1,541 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scholar Notes — Demo PDF Viewer</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a267b78389d86976===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#8B95C9',
+        'pale-sky': '#D6EDFF',
+        'icy-blue': '#ACD7EC',
+        'wisteria-blue': '#8B95C9',
+        'success': '#1E6F4E',
+        'warning': '#A96210',
+        'light-primary': '#1C1E22',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2C2F36',
+        'light-on-primary-container': '#D6EDFF',
+        'light-secondary': '#525C8C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D6EDFF',
+        'light-on-secondary-container': '#1C1E22',
+        'light-tertiary': '#2E4A5C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#ACD7EC',
+        'light-on-tertiary-container': '#1C1E22',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8F5',
+        'light-on-background': '#1C1E22',
+        'light-surface': '#FAF8F5',
+        'light-surface-dim': '#E2DFDA',
+        'light-surface-bright': '#FAF8F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F2EE',
+        'light-surface-container': '#EDEBE7',
+        'light-surface-container-high': '#E6E4DF',
+        'light-surface-container-highest': '#DFDDD8',
+        'light-on-surface': '#1C1E22',
+        'light-surface-variant': '#D6EDFF',
+        'light-on-surface-variant': '#45474B',
+        'light-outline': '#76777B',
+        'light-outline-variant': '#D4D2CD',
+        'light-inverse-surface': '#2C2F36',
+        'light-inverse-on-surface': '#FAF8F5',
+        'light-inverse-primary': '#ACD7EC',
+        'dark-primary': '#ACD7EC',
+        'dark-on-primary': '#1C1E22',
+        'dark-primary-container': '#2C2F36',
+        'dark-on-primary-container': '#D6EDFF',
+        'dark-secondary': '#8B95C9',
+        'dark-on-secondary': '#1C1E22',
+        'dark-secondary-container': '#3C4675',
+        'dark-on-secondary-container': '#D6EDFF',
+        'dark-tertiary': '#D6EDFF',
+        'dark-on-tertiary': '#1C1E22',
+        'dark-tertiary-container': '#2E4A5C',
+        'dark-on-tertiary-container': '#ACD7EC',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#141518',
+        'dark-on-background': '#E5E2E1',
+        'dark-surface': '#141518',
+        'dark-surface-dim': '#141518',
+        'dark-surface-bright': '#3A3B40',
+        'dark-surface-container-lowest': '#0E0F12',
+        'dark-surface-container-low': '#1C1E22',
+        'dark-surface-container': '#222428',
+        'dark-surface-container-high': '#2C2F36',
+        'dark-surface-container-highest': '#363941',
+        'dark-on-surface': '#E5E2E1',
+        'dark-surface-variant': '#45474B',
+        'dark-on-surface-variant': '#C6C6CB',
+        'dark-outline': '#909095',
+        'dark-outline-variant': '#45474B',
+        'dark-inverse-surface': '#E5E2E1',
+        'dark-inverse-on-surface': '#1C1E22',
+        'dark-inverse-primary': '#525C8C',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'xl': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Space+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Persistent Side Navigation -->
+    <aside class="w-full lg:w-60 shrink-0 lg:min-h-screen bg-light-surface-container-low border-b lg:border-b-0 lg:border-r border-light-outline-variant flex flex-col justify-between p-5 gap-6">
+      <div class="flex flex-col gap-8">
+        <!-- Brand Mark -->
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+          </div>
+          <div class="min-w-0">
+            <div class="font-headline text-title-md text-light-on-surface leading-tight">Scholar Notes</div>
+            <div class="font-mono text-label-sm text-light-on-surface-variant">Fall &#39;26 · Term 3</div>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Primary" class="flex flex-row lg:flex-col gap-1 overflow-x-auto">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">Dashboard</span>
+          </a>
+          <a href="../subject-notes/SubjectNotes.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-light-primary text-light-on-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder_open</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">Subject Notes</span>
+          </a>
+          <a href="../notice-board/NoticeBoard.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">campaign</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">Notice Board</span>
+          </a>
+          <a href="../calendar/Calendar.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">Calendar</span>
+          </a>
+          <a href="../dashboard/Dashboard.html#attendance-section" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fact_check</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">Attendance</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Profile Block at Side Nav -->
+      <div class="pt-4 border-t border-light-outline-variant flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <a href="../profile-auth/ProfileSignIn.html" class="flex items-center gap-3 min-w-0 hover:opacity-80 transition-opacity">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDCO6CqQtBUOvXg54eXSESawS8uwVTjE7WGYjmOk6ffTJc-MSqunmvE4M_AY5PtgbLjrjwN5k0GL-VQZT4Hvie16F8KNqUuPCxiHRwRzXYV5b5hzjNqrj7F-V1wzO4Ubc7Te8bv7RL2eRpRGCLXU6pNjS5cCKDxdXYCa8A94iYNsr0t-rFr5jV8aLMBodNINyovXWCHDJtkx7Xl0W3D4fDTi2LVNfJAq9EQCDNfhve0dbKkm9gX" alt="Maya Lin" class="w-9 h-9 rounded-full object-cover border border-light-outline-variant shrink-0" data-stitch-original-src="11bb3efa1a5df8f6===../../images/avatar_maya.jpg">
+            <div class="min-w-0">
+              <div class="font-title text-title-md text-light-on-surface truncate">Maya Lin</div>
+              <div class="font-mono text-label-sm text-light-on-surface-variant truncate">Engineering · &#39;28</div>
+            </div>
+          </a>
+          <button type="button" onclick="toggleAuth(false)" aria-label="Sign out" title="Sign out" class="inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[17px]" aria-hidden="true">logout</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 p-6 lg:p-8 pb-24 flex flex-col gap-6">
+
+      <!-- Contextual Detail Header -->
+      <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-light-outline-variant pb-5">
+        <div class="flex items-start gap-3">
+          <a href="../subject-notes/SubjectNotes.html" aria-label="Back to Subject Notes" class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low shrink-0 mt-0.5 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          </a>
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="font-mono text-label-sm px-2 py-0.5 rounded-sm bg-pale-sky text-light-on-secondary-container">MA1102</span>
+              <span class="font-mono text-label-sm text-light-on-surface-variant">Class Notes · 2.4 MB · Public Cohort PDF</span>
+            </div>
+            <h1 class="font-headline text-headline-md text-light-on-surface">Week 9: Laplace Transforms &amp; Convolution</h1>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <button type="button" onclick="showToast(&#39;Downloading MA1102_Laplace_Notes.pdf...&#39;)" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Download PDF</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- PDF Viewer Toolbar -->
+      <section aria-label="PDF viewer controls" class="bg-light-surface-container-lowest border border-light-outline-variant rounded px-4 py-2.5 flex flex-wrap items-center justify-between gap-4">
+        <!-- Page Navigation -->
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="changePage(-1)" aria-label="Previous page" class="inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span>
+          </button>
+          <span id="page-indicator" class="font-mono text-label-md text-light-on-surface tabular-nums px-2">Page 1 / 6</span>
+          <button type="button" onclick="changePage(1)" aria-label="Next page" class="inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+
+        <!-- Zoom Controls -->
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="adjustZoom(-10)" aria-label="Zoom out" class="inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+          </button>
+          <span id="zoom-indicator" class="font-mono text-label-md text-light-on-surface tabular-nums w-12 text-center">100%</span>
+          <button type="button" onclick="adjustZoom(10)" aria-label="Zoom in" class="inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+          </button>
+        </div>
+
+        <!-- Document Actions -->
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="toggleHighlight(this)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-light-outline-variant text-label-md font-label text-light-on-surface hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">ink_highlighter</span>
+            <span>Highlight</span>
+          </button>
+          <button type="button" onclick="resetZoom()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-light-outline-variant text-label-md font-label text-light-on-surface hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">fit_screen</span>
+            <span>Fit page</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- PDF Workspace: Outline Rail + Rendered Paper Canvas -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Left: Page Outline / Thumbnails -->
+        <aside aria-label="Document pages" class="lg:col-span-3 bg-light-surface-container-lowest border border-light-outline-variant rounded p-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between border-b border-light-outline-variant pb-2.5">
+            <h2 class="font-headline text-title-md text-light-on-surface">Pages</h2>
+            <span class="font-mono text-label-sm text-light-on-surface-variant">6 total</span>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <button type="button" onclick="goToPage(1)" data-page="1" class="page-nav-btn w-full text-left px-3 py-2 rounded bg-light-secondary-container text-light-primary flex items-center gap-2.5">
+              <span class="font-mono text-label-sm tabular-nums">01</span>
+              <span class="font-label text-label-md truncate">Laplace Definition</span>
+            </button>
+            <button type="button" onclick="goToPage(2)" data-page="2" class="page-nav-btn w-full text-left px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low flex items-center gap-2.5 transition-colors duration-state-change">
+              <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">02</span>
+              <span class="font-label text-label-md truncate">Linearity &amp; Shifting</span>
+            </button>
+            <button type="button" onclick="goToPage(3)" data-page="3" class="page-nav-btn w-full text-left px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low flex items-center gap-2.5 transition-colors duration-state-change">
+              <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">03</span>
+              <span class="font-label text-label-md truncate">Derivatives &amp; ODEs</span>
+            </button>
+            <button type="button" onclick="goToPage(4)" data-page="4" class="page-nav-btn w-full text-left px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low flex items-center gap-2.5 transition-colors duration-state-change">
+              <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">04</span>
+              <span class="font-label text-label-md truncate">Convolution Theorem</span>
+            </button>
+            <button type="button" onclick="goToPage(5)" data-page="5" class="page-nav-btn w-full text-left px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low flex items-center gap-2.5 transition-colors duration-state-change">
+              <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">05</span>
+              <span class="font-label text-label-md truncate">Worked RLC Example</span>
+            </button>
+            <button type="button" onclick="goToPage(6)" data-page="6" class="page-nav-btn w-full text-left px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low flex items-center gap-2.5 transition-colors duration-state-change">
+              <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">06</span>
+              <span class="font-label text-label-md truncate">Practice Problem Set</span>
+            </button>
+          </div>
+        </aside>
+
+        <!-- Right: PDF Paper Stage -->
+        <section aria-label="PDF document page" class="lg:col-span-9 bg-light-surface-container-low border border-light-outline-variant rounded p-6 lg:p-8 flex justify-center overflow-x-auto">
+          <article id="pdf-sheet" class="w-full max-w-2xl bg-light-surface-container-lowest border border-light-outline-variant rounded p-8 flex flex-col gap-6 transition-transform duration-state-change origin-top">
+            <!-- PDF Running Header -->
+            <div class="flex items-center justify-between border-b border-light-outline-variant pb-3">
+              <span class="font-mono text-label-sm text-light-on-surface-variant">MA1102 · ENGINEERING MATHEMATICS II</span>
+              <span id="sheet-page-num" class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">PAGE 1 OF 6</span>
+            </div>
+
+            <!-- Dynamic PDF Page Content -->
+            <div id="pdf-page-content" class="flex flex-col gap-5">
+              <div class="flex flex-col gap-1.5">
+                <span class="font-mono text-label-sm text-light-secondary">SECTION 9.1 · INTEGRAL TRANSFORMS</span>
+                <h2 class="font-headline text-headline-md text-light-on-surface">1. The Unilateral Laplace Transform</h2>
+              </div>
+
+              <p class="font-body text-body-md text-light-on-surface leading-relaxed text-pretty">
+                The Laplace transform converts a time-domain function <span class="font-mono">f(t)</span> defined for <span class="font-mono">t ≥ 0</span> into a complex frequency-domain function <span class="font-mono">F(s)</span>, turning linear differential equations with constant coefficients into algebraic equations.
+              </p>
+
+              <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-4 font-mono text-mono-md text-light-on-surface">
+                L{f(t)} = F(s) = ∫<sub>0</sub><sup>∞</sup> e<sup>-st</sup> f(t) dt,    Re(s) &gt; σ<sub>0</sub>
+              </div>
+
+              <div class="bg-pale-sky/50 border border-light-outline-variant rounded p-4 flex flex-col gap-1.5">
+                <div class="font-label text-label-md text-light-on-surface">Peer Study Tip (Priya N.)</div>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+                  Always check exponential order before integrating. For piecewise inputs like square waves or impulses, split the integral at each discontinuity or apply the unit step <span class="font-mono">u(t - a)</span>.
+                </p>
+              </div>
+
+              <!-- Standard Transform Pairs Table -->
+              <div class="border border-light-outline-variant rounded overflow-hidden">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="bg-light-surface-container-low border-b border-light-outline-variant">
+                      <th class="py-2 px-3 font-mono text-label-sm text-light-on-surface-variant">Time Domain f(t)</th>
+                      <th class="py-2 px-3 font-mono text-label-sm text-light-on-surface-variant">s-Domain F(s)</th>
+                      <th class="py-2 px-3 font-mono text-label-sm text-light-on-surface-variant">ROC</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-light-outline-variant font-mono text-label-sm">
+                    <tr>
+                      <td class="py-2 px-3 text-light-on-surface">1 (unit step)</td>
+                      <td class="py-2 px-3 text-light-on-surface">1 / s</td>
+                      <td class="py-2 px-3 text-light-on-surface-variant">Re(s) &gt; 0</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 px-3 text-light-on-surface">e<sup>at</sup></td>
+                      <td class="py-2 px-3 text-light-on-surface">1 / (s - a)</td>
+                      <td class="py-2 px-3 text-light-on-surface-variant">Re(s) &gt; a</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 px-3 text-light-on-surface">sin(ωt)</td>
+                      <td class="py-2 px-3 text-light-on-surface">ω / (s<sup>2</sup> + ω<sup>2</sup>)</td>
+                      <td class="py-2 px-3 text-light-on-surface-variant">Re(s) &gt; 0</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- PDF Running Footer -->
+            <div class="flex items-center justify-between border-t border-light-outline-variant pt-3 mt-2">
+              <span class="font-mono text-label-sm text-light-on-surface-variant">Uploaded by Priya N. · Fall &#39;26</span>
+              <span class="font-mono text-label-sm text-light-on-surface-variant">Scholar Notes Demo PDF</span>
+            </div>
+          </article>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-6 right-6 z-50 bg-light-inverse-surface text-light-inverse-on-surface px-4 py-2.5 rounded font-body text-body-sm">
+    Action complete
+  </div>
+
+  <script>
+    let currentPage = 1;
+    const totalPages = 6;
+    let currentZoom = 100;
+    let highlightOn = false;
+
+    const pages = {
+      1: `
+        <div class="flex flex-col gap-1.5">
+          <span class="font-mono text-label-sm text-light-secondary">SECTION 9.1 · INTEGRAL TRANSFORMS</span>
+          <h2 class="font-headline text-headline-md text-light-on-surface">1. The Unilateral Laplace Transform</h2>
+        </div>
+        <p class="font-body text-body-md text-light-on-surface leading-relaxed text-pretty">
+          The Laplace transform converts a time-domain function <span class="font-mono">f(t)</span> defined for <span class="font-mono">t &ge; 0</span> into a complex frequency-domain function <span class="font-mono">F(s)</span>, turning linear differential equations with constant coefficients into algebraic equations.
+        </p>
+        <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-4 font-mono text-mono-md text-light-on-surface">
+          L{f(t)} = F(s) = &int;<sub>0</sub><sup>&infin;</sup> e<sup>-st</sup> f(t) dt, &nbsp;&nbsp; Re(s) &gt; &sigma;<sub>0</sub>
+        </div>
+        <div class="bg-pale-sky/50 border border-light-outline-variant rounded p-4 flex flex-col gap-1.5">
+          <div class="font-label text-label-md text-light-on-surface">Peer Study Tip (Priya N.)</div>
+          <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+            Always check exponential order before integrating. For piecewise inputs like square waves or impulses, split the integral at each discontinuity or apply the unit step <span class="font-mono">u(t - a)</span>.
+          </p>
+        </div>
+        <div class="border border-light-outline-variant rounded overflow-hidden">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <th class="py-2 px-3 font-mono text-label-sm text-light-on-surface-variant">Time Domain f(t)</th>
+                <th class="py-2 px-3 font-mono text-label-sm text-light-on-surface-variant">s-Domain F(s)</th>
+                <th class="py-2 px-3 font-mono text-label-sm text-light-on-surface-variant">ROC</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-outline-variant font-mono text-label-sm">
+              <tr><td class="py-2 px-3 text-light-on-surface">1 (unit step)</td><td class="py-2 px-3 text-light-on-surface">1 / s</td><td class="py-2 px-3 text-light-on-surface-variant">Re(s) &gt; 0</td></tr>
+              <tr><td class="py-2 px-3 text-light-on-surface">e<sup>at</sup></td><td class="py-2 px-3 text-light-on-surface">1 / (s - a)</td><td class="py-2 px-3 text-light-on-surface-variant">Re(s) &gt; a</td></tr>
+              <tr><td class="py-2 px-3 text-light-on-surface">sin(&omega;t)</td><td class="py-2 px-3 text-light-on-surface">&omega; / (s<sup>2</sup> + &omega;<sup>2</sup>)</td><td class="py-2 px-3 text-light-on-surface-variant">Re(s) &gt; 0</td></tr>
+            </tbody>
+          </table>
+        </div>`,
+      2: `
+        <div class="flex flex-col gap-1.5">
+          <span class="font-mono text-label-sm text-light-secondary">SECTION 9.2 · PROPERTIES</span>
+          <h2 class="font-headline text-headline-md text-light-on-surface">2. Linearity &amp; Frequency Shifting</h2>
+        </div>
+        <p class="font-body text-body-md text-light-on-surface leading-relaxed text-pretty">
+          Because integration is linear, any linear combination of signals transforms term-by-term. Multiplying by an exponential in time shifts the s-domain pole location.
+        </p>
+        <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-4 font-mono text-mono-md text-light-on-surface flex flex-col gap-2">
+          <div>L{a f(t) + b g(t)} = a F(s) + b G(s)</div>
+          <div>L{e<sup>at</sup> f(t)} = F(s - a)</div>
+        </div>`,
+      3: `
+        <div class="flex flex-col gap-1.5">
+          <span class="font-mono text-label-sm text-light-secondary">SECTION 9.3 · DIFFERENTIAL EQUATIONS</span>
+          <h2 class="font-headline text-headline-md text-light-on-surface">3. Derivatives &amp; Initial Conditions</h2>
+        </div>
+        <p class="font-body text-body-md text-light-on-surface leading-relaxed text-pretty">
+          Differentiation in the time domain maps to multiplication by <span class="font-mono">s</span> minus initial values at <span class="font-mono">t = 0</span>.
+        </p>
+        <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-4 font-mono text-mono-md text-light-on-surface flex flex-col gap-2">
+          <div>L{f'(t)} = s F(s) - f(0)</div>
+          <div>L{f''(t)} = s<sup>2</sup> F(s) - s f(0) - f'(0)</div>
+        </div>`,
+      4: `
+        <div class="flex flex-col gap-1.5">
+          <span class="font-mono text-label-sm text-light-secondary">SECTION 9.4 · CONVOLUTION</span>
+          <h2 class="font-headline text-headline-md text-light-on-surface">4. The Convolution Theorem</h2>
+        </div>
+        <p class="font-body text-body-md text-light-on-surface leading-relaxed text-pretty">
+          Multiplication in the s-domain corresponds to convolution in the time domain, which is essential for finding zero-state system responses.
+        </p>
+        <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-4 font-mono text-mono-md text-light-on-surface">
+          (f * g)(t) = &int;<sub>0</sub><sup>t</sup> f(&tau;) g(t - &tau;) d&tau; &nbsp;&hArr;&nbsp; F(s) G(s)
+        </div>`,
+      5: `
+        <div class="flex flex-col gap-1.5">
+          <span class="font-mono text-label-sm text-light-secondary">SECTION 9.5 · APPLICATION</span>
+          <h2 class="font-headline text-headline-md text-light-on-surface">5. Worked RLC Circuit Example</h2>
+        </div>
+        <p class="font-body text-body-md text-light-on-surface leading-relaxed text-pretty">
+          For a series RLC circuit driven by a unit step voltage with zero initial energy, KVL in s-space gives:
+        </p>
+        <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-4 font-mono text-mono-md text-light-on-surface">
+          I(s) = (1 / s) / (R + sL + 1/(sC)) = 1 / (L s<sup>2</sup> + R s + 1/C)
+        </div>`,
+      6: `
+        <div class="flex flex-col gap-1.5">
+          <span class="font-mono text-label-sm text-light-secondary">SECTION 9.6 · REVIEW</span>
+          <h2 class="font-headline text-headline-md text-light-on-surface">6. Practice Problem Set</h2>
+        </div>
+        <p class="font-body text-body-md text-light-on-surface leading-relaxed text-pretty">
+          1. Solve y'' + 4y' + 3y = e<sup>-t</sup> with y(0) = 0, y'(0) = 1.<br>
+          2. Compute the convolution (t * sin(2t)) using the s-domain product.
+        </p>`
+    };
+
+    function goToPage(num) {
+      currentPage = Math.max(1, Math.min(totalPages, num));
+      document.getElementById('page-indicator').textContent = 'Page ' + currentPage + ' / ' + totalPages;
+      document.getElementById('sheet-page-num').textContent = 'PAGE ' + currentPage + ' OF ' + totalPages;
+      document.getElementById('pdf-page-content').innerHTML = pages[currentPage];
+      document.querySelectorAll('.page-nav-btn').forEach(btn => {
+        const p = Number(btn.getAttribute('data-page'));
+        if (p === currentPage) {
+          btn.className = 'page-nav-btn w-full text-left px-3 py-2 rounded bg-light-secondary-container text-light-primary flex items-center gap-2.5';
+        } else {
+          btn.className = 'page-nav-btn w-full text-left px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low flex items-center gap-2.5 transition-colors duration-state-change';
+        }
+      });
+    }
+
+    function changePage(delta) {
+      goToPage(currentPage + delta);
+    }
+
+    function adjustZoom(delta) {
+      currentZoom = Math.max(70, Math.min(130, currentZoom + delta));
+      document.getElementById('zoom-indicator').textContent = currentZoom + '%';
+      document.getElementById('pdf-sheet').style.transform = 'scale(' + (currentZoom / 100) + ')';
+    }
+
+    function resetZoom() {
+      currentZoom = 100;
+      document.getElementById('zoom-indicator').textContent = '100%';
+      document.getElementById('pdf-sheet').style.transform = 'scale(1)';
+    }
+
+    function toggleHighlight(btn) {
+      highlightOn = !highlightOn;
+      btn.className = highlightOn
+        ? 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-pale-sky border border-light-primary text-label-md font-label text-light-primary'
+        : 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-light-outline-variant text-label-md font-label text-light-on-surface hover:bg-light-surface-container-low';
+      showToast(highlightOn ? 'Highlight mode enabled' : 'Highlight mode off');
+    }
+
+    function toggleAuth(signedIn) {
+      if (!signedIn) {
+        try { localStorage.setItem('scholar_notes_signed_in', 'false'); } catch (e) {}
+        window.location.href = '../sign-in/SignIn.html';
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2400);
+    }
+  </script>
+
+
+</body></html>

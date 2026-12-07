@@ -1,0 +1,608 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scholar Notes — Calendar &amp; Summary</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a267b78389d86976===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#8B95C9',
+        'pale-sky': '#D6EDFF',
+        'icy-blue': '#ACD7EC',
+        'wisteria-blue': '#8B95C9',
+        'success': '#1E6F4E',
+        'warning': '#A96210',
+        'light-primary': '#1C1E22',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2C2F36',
+        'light-on-primary-container': '#D6EDFF',
+        'light-secondary': '#525C8C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D6EDFF',
+        'light-on-secondary-container': '#1C1E22',
+        'light-tertiary': '#2E4A5C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#ACD7EC',
+        'light-on-tertiary-container': '#1C1E22',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8F5',
+        'light-on-background': '#1C1E22',
+        'light-surface': '#FAF8F5',
+        'light-surface-dim': '#E2DFDA',
+        'light-surface-bright': '#FAF8F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F2EE',
+        'light-surface-container': '#EDEBE7',
+        'light-surface-container-high': '#E6E4DF',
+        'light-surface-container-highest': '#DFDDD8',
+        'light-on-surface': '#1C1E22',
+        'light-surface-variant': '#D6EDFF',
+        'light-on-surface-variant': '#45474B',
+        'light-outline': '#76777B',
+        'light-outline-variant': '#D4D2CD',
+        'light-inverse-surface': '#2C2F36',
+        'light-inverse-on-surface': '#FAF8F5',
+        'light-inverse-primary': '#ACD7EC',
+        'dark-primary': '#ACD7EC',
+        'dark-on-primary': '#1C1E22',
+        'dark-primary-container': '#2C2F36',
+        'dark-on-primary-container': '#D6EDFF',
+        'dark-secondary': '#8B95C9',
+        'dark-on-secondary': '#1C1E22',
+        'dark-secondary-container': '#3C4675',
+        'dark-on-secondary-container': '#D6EDFF',
+        'dark-tertiary': '#D6EDFF',
+        'dark-on-tertiary': '#1C1E22',
+        'dark-tertiary-container': '#2E4A5C',
+        'dark-on-tertiary-container': '#ACD7EC',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#141518',
+        'dark-on-background': '#E5E2E1',
+        'dark-surface': '#141518',
+        'dark-surface-dim': '#141518',
+        'dark-surface-bright': '#3A3B40',
+        'dark-surface-container-lowest': '#0E0F12',
+        'dark-surface-container-low': '#1C1E22',
+        'dark-surface-container': '#222428',
+        'dark-surface-container-high': '#2C2F36',
+        'dark-surface-container-highest': '#363941',
+        'dark-on-surface': '#E5E2E1',
+        'dark-surface-variant': '#45474B',
+        'dark-on-surface-variant': '#C6C6CB',
+        'dark-outline': '#909095',
+        'dark-outline-variant': '#45474B',
+        'dark-inverse-surface': '#E5E2E1',
+        'dark-inverse-on-surface': '#1C1E22',
+        'dark-inverse-primary': '#525C8C',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'xl': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Space+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Persistent Side Navigation -->
+    <aside class="w-full lg:w-60 shrink-0 lg:min-h-screen bg-light-surface-container-low border-b lg:border-b-0 lg:border-r border-light-outline-variant flex flex-col justify-between p-5 gap-6">
+      <div class="flex flex-col gap-6">
+        <!-- Brand Mark -->
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded bg-light-secondary text-light-on-secondary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+          </div>
+          <div class="min-w-0">
+            <div class="font-headline text-title-md text-light-on-surface leading-tight">Scholar Notes</div>
+            <div class="font-mono text-label-sm text-light-on-surface-variant">Fall &#39;26 · Term 3</div>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Primary" class="flex flex-row lg:flex-col gap-1 overflow-x-auto">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">Dashboard</span>
+          </a>
+          <a href="../subject-notes/SubjectNotes.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_open</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">Subject Notes</span>
+          </a>
+          <a href="../notice-board/NoticeBoard.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">campaign</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">Notice Board</span>
+          </a>
+          <a href="../calendar/Calendar.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-light-secondary text-light-on-secondary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">Calendar</span>
+          </a>
+          <a href="../dashboard/Dashboard.html#analytics-section" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fact_check</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg whitespace-nowrap">Attendance</span>
+          </a>
+        </nav>
+
+        <!-- Pinned Subjects -->
+        <div class="hidden lg:flex flex-col gap-2 pt-4 border-t border-light-outline-variant">
+          <div class="flex items-center justify-between px-1">
+            <span class="font-mono text-label-sm text-light-on-surface-variant uppercase tracking-wider">Pinned subjects</span>
+            <a href="../subject-notes/SubjectNotes.html" class="font-label text-label-sm text-light-secondary hover:underline">All</a>
+          </div>
+          <div class="flex flex-col gap-1">
+            <a href="../subject-notes/SubjectNotes.html" class="flex items-center justify-between px-2.5 py-1.5 rounded hover:bg-light-surface-container transition-colors">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="material-symbols-outlined text-[16px] text-light-secondary shrink-0" aria-hidden="true">functions</span>
+                <span class="font-label text-label-md text-light-on-surface truncate">MA1102 · Math II</span>
+              </div>
+              <span class="font-mono text-label-sm text-light-on-surface-variant">12</span>
+            </a>
+            <a href="../subject-notes/SubjectNotes.html" class="flex items-center justify-between px-2.5 py-1.5 rounded hover:bg-light-surface-container transition-colors">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="material-symbols-outlined text-[16px] text-light-secondary shrink-0" aria-hidden="true">bolt</span>
+                <span class="font-label text-label-md text-light-on-surface truncate">EE1101 · Electrical</span>
+              </div>
+              <span class="font-mono text-label-sm text-light-on-surface-variant">9</span>
+            </a>
+            <a href="../subject-notes/SubjectNotes.html" class="flex items-center justify-between px-2.5 py-1.5 rounded hover:bg-light-surface-container transition-colors">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="material-symbols-outlined text-[16px] text-light-secondary shrink-0" aria-hidden="true">terminal</span>
+                <span class="font-label text-label-md text-light-on-surface truncate">CS1101 · Computing</span>
+              </div>
+              <span class="font-mono text-label-sm text-light-on-surface-variant">14</span>
+            </a>
+            <a href="../subject-notes/SubjectNotes.html" class="flex items-center justify-between px-2.5 py-1.5 rounded hover:bg-light-surface-container transition-colors">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="material-symbols-outlined text-[16px] text-light-secondary shrink-0" aria-hidden="true">cell_tower</span>
+                <span class="font-label text-label-md text-light-on-surface truncate">EC1102 · EE &amp; Comm</span>
+              </div>
+              <span class="font-mono text-label-sm text-light-on-surface-variant">7</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Upcoming Deadlines Widget -->
+        <div class="hidden lg:flex flex-col gap-2.5 bg-light-surface-container-lowest border border-light-outline-variant rounded p-3">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-label-sm text-light-on-surface-variant uppercase tracking-wider">Due soon</span>
+            <a href="../calendar/Calendar.html" class="font-label text-label-sm text-light-secondary hover:underline">Calendar</a>
+          </div>
+          <div class="flex flex-col gap-2">
+            <a href="../calendar/Calendar.html" class="flex flex-col gap-0.5 hover:opacity-80 transition-opacity">
+              <span class="font-label text-label-md text-light-on-surface truncate">MA1102 Problem Set 7</span>
+              <span class="font-mono text-label-sm text-light-secondary">Tomorrow · 23:59</span>
+            </a>
+            <div class="border-t border-light-outline-variant pt-2">
+              <a href="../calendar/Calendar.html" class="flex flex-col gap-0.5 hover:opacity-80 transition-opacity">
+                <span class="font-label text-label-md text-light-on-surface truncate">EE Lab Report #4</span>
+                <span class="font-mono text-label-sm text-light-on-surface-variant">Dec 9 · 17:00</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Focus Study Timer Widget -->
+        <div class="hidden lg:flex flex-col gap-2.5 bg-light-secondary-container/50 border border-accent/40 rounded p-3">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-label-sm text-light-on-secondary-container uppercase tracking-wider">Study timer</span>
+            <span class="font-mono text-label-sm text-light-secondary">25m</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-headline-md text-light-on-surface tabular-nums">25:00</span>
+            <a href="../dashboard/Dashboard.html" class="px-2.5 py-1 rounded bg-light-secondary text-light-on-secondary font-label text-label-md hover:opacity-90 transition-opacity">Focus</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Profile Block at Side Nav -->
+      <div class="pt-4 border-t border-light-outline-variant flex flex-col gap-3">
+        <div id="profile-signed-in" class="flex items-center justify-between gap-2">
+          <a href="../profile-auth/ProfileSignIn.html" class="flex items-center gap-3 min-w-0 hover:opacity-80 transition-opacity">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDCO6CqQtBUOvXg54eXSESawS8uwVTjE7WGYjmOk6ffTJc-MSqunmvE4M_AY5PtgbLjrjwN5k0GL-VQZT4Hvie16F8KNqUuPCxiHRwRzXYV5b5hzjNqrj7F-V1wzO4Ubc7Te8bv7RL2eRpRGCLXU6pNjS5cCKDxdXYCa8A94iYNsr0t-rFr5jV8aLMBodNINyovXWCHDJtkx7Xl0W3D4fDTi2LVNfJAq9EQCDNfhve0dbKkm9gX" alt="Maya Lin" class="w-9 h-9 rounded-full object-cover border border-light-outline-variant shrink-0" data-stitch-original-src="11bb3efa1a5df8f6===../../images/avatar_maya.jpg">
+            <div class="min-w-0">
+              <div class="font-title text-title-md text-light-on-surface truncate">Maya Lin</div>
+              <div class="font-mono text-label-sm text-light-on-surface-variant truncate">CS &amp; Bio · &#39;28</div>
+            </div>
+          </a>
+          <button type="button" onclick="toggleAuth(false)" aria-label="Sign out" title="Sign out" class="inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[17px]" aria-hidden="true">logout</span>
+          </button>
+        </div>
+        <div id="profile-signed-out" class="hidden flex items-center justify-between gap-2">
+          <div class="font-body text-body-sm text-light-on-surface-variant">Signed out</div>
+          <a href="../profile-auth/ProfileSignIn.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-light-secondary text-light-on-secondary text-label-md font-label hover:opacity-90 transition-opacity duration-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">login</span>
+            <span>Log in</span>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 p-6 lg:p-8 pb-24 flex flex-col gap-6">
+
+      <!-- Page Header & Unified Search -->
+      <header class="flex flex-col xl:flex-row xl:items-center justify-between gap-4 border-b border-light-outline-variant pb-6">
+        <div class="flex flex-col gap-1 shrink-0">
+          <p class="font-mono text-label-sm text-light-on-surface-variant uppercase tracking-wider">Maya Lin · Personal Schedule &amp; Deadlines</p>
+          <h1 class="font-headline text-headline-lg text-light-on-surface">Calendar &amp; Summary</h1>
+        </div>
+
+        <!-- Unified Search Bar (Ctrl + K) -->
+        <button type="button" onclick="openUnifiedSearch()" aria-label="Search everything (Ctrl + K)" class="flex-1 max-w-md w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-secondary text-left transition-colors duration-state-change group">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="material-symbols-outlined text-[18px] text-light-secondary shrink-0" aria-hidden="true">search</span>
+            <span class="font-body text-body-md text-light-on-surface-variant truncate">Search notes, subjects, notices, calendar...</span>
+          </div>
+          <kbd class="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-mono text-label-sm text-light-on-surface-variant group-hover:text-light-secondary">Ctrl + K</kbd>
+        </button>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <a href="../notice-board/NoticeBoard.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">View notices</span>
+          </a>
+          <button type="button" onclick="openActivityModal()" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-light-secondary text-light-on-secondary hover:opacity-90 transition-opacity duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_task</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Add activity</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Per-User Summary Strip -->
+      <section aria-label="User calendar summary" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-4 flex flex-col justify-between gap-2 h-full">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-light-on-surface-variant">Classes this week</span>
+            <span class="font-mono text-headline-md text-light-secondary tabular-nums">18</span>
+          </div>
+          <p class="font-mono text-label-sm text-light-on-surface-variant">7 active subjects</p>
+        </article>
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-4 flex flex-col justify-between gap-2 h-full">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-light-on-surface-variant">Deadlines ahead</span>
+            <span class="font-mono text-headline-md text-light-secondary tabular-nums">3</span>
+          </div>
+          <p class="font-mono text-label-sm text-light-on-surface-variant">Next: EE LAB (Dec 9)</p>
+        </article>
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-4 flex flex-col justify-between gap-2 h-full">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-light-on-surface-variant">Final exams</span>
+            <span class="font-mono text-headline-md text-light-error tabular-nums">2</span>
+          </div>
+          <p class="font-mono text-label-sm text-light-on-surface-variant">MA1102 &amp; CS1101</p>
+        </article>
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-4 flex flex-col justify-between gap-2 h-full">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-light-on-surface-variant">Activities &amp; labs</span>
+            <span class="font-mono text-headline-md text-light-tertiary tabular-nums">4</span>
+          </div>
+          <p class="font-mono text-label-sm text-light-on-surface-variant">CS LAB, EE LAB &amp; review</p>
+        </article>
+      </section>
+
+      <!-- Main Calendar Grid + Day Summary Rail -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Left: Monthly Calendar (December 2026) -->
+        <section aria-label="Monthly calendar" class="lg:col-span-8 bg-light-surface-container-lowest border border-light-outline-variant rounded p-6 flex flex-col gap-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <h2 class="font-headline text-headline-md text-light-on-surface">December 2026</h2>
+              <span class="font-mono text-label-sm px-2 py-0.5 rounded-sm bg-pale-sky text-light-on-secondary-container">Finals Month</span>
+            </div>
+            <div class="flex items-center gap-3 flex-wrap">
+              <span class="inline-flex items-center gap-1.5 font-mono text-label-sm text-light-on-surface-variant">
+                <span class="w-2 h-2 rounded-full bg-pale-sky border border-light-outline-variant"></span> Deadline
+              </span>
+              <span class="inline-flex items-center gap-1.5 font-mono text-label-sm text-light-on-surface-variant">
+                <span class="w-2 h-2 rounded-full bg-light-error"></span> Exam
+              </span>
+              <span class="inline-flex items-center gap-1.5 font-mono text-label-sm text-light-on-surface-variant">
+                <span class="w-2 h-2 rounded-full bg-icy-blue"></span> Activity
+              </span>
+            </div>
+          </div>
+
+          <!-- 7-Day Grid -->
+          <div class="border-t border-l border-light-outline-variant rounded-sm overflow-hidden">
+            <div class="grid grid-cols-7 bg-light-surface-container-low border-b border-light-outline-variant">
+              <div class="p-2 text-center font-mono text-label-sm text-light-on-surface-variant border-r border-light-outline-variant">Sun</div>
+              <div class="p-2 text-center font-mono text-label-sm text-light-on-surface-variant border-r border-light-outline-variant">Mon</div>
+              <div class="p-2 text-center font-mono text-label-sm text-light-on-surface-variant border-r border-light-outline-variant">Tue</div>
+              <div class="p-2 text-center font-mono text-label-sm text-light-on-surface-variant border-r border-light-outline-variant">Wed</div>
+              <div class="p-2 text-center font-mono text-label-sm text-light-on-surface-variant border-r border-light-outline-variant">Thu</div>
+              <div class="p-2 text-center font-mono text-label-sm text-light-on-surface-variant border-r border-light-outline-variant">Fri</div>
+              <div class="p-2 text-center font-mono text-label-sm text-light-on-surface-variant border-r border-light-outline-variant">Sat</div>
+            </div>
+
+            <div class="grid grid-cols-7">
+              <!-- Week 1 (Nov 29 - Dec 5) -->
+              <div class="min-h-20 p-2 border-r border-b border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant font-mono text-label-sm">29</div>
+              <div class="min-h-20 p-2 border-r border-b border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant font-mono text-label-sm">30</div>
+              <div class="min-h-20 p-2 border-r border-b border-light-outline-variant font-mono text-label-sm">1</div>
+              <div class="min-h-20 p-2 border-r border-b border-light-outline-variant font-mono text-label-sm">2</div>
+              <div class="min-h-20 p-2 border-r border-b border-light-outline-variant font-mono text-label-sm">3</div>
+              <div class="min-h-20 p-2 border-r border-b border-light-outline-variant font-mono text-label-sm">4</div>
+              <div class="min-h-20 p-2 border-r border-b border-light-outline-variant font-mono text-label-sm">5</div>
+
+              <!-- Week 2 (Dec 6 - Dec 12) -->
+              <button type="button" onclick="selectDay(&#39;Sunday, Dec 6&#39;, &#39;MA1102, EE1101, CS1101 lectures · EE LAB at 16:00&#39;)" class="min-h-20 p-2 border-r border-b border-light-outline-variant bg-pale-sky text-left flex flex-col gap-1">
+                <span class="font-mono text-label-sm text-light-secondary font-bold">6 · Today</span>
+                <span class="font-mono text-label-sm px-1.5 py-0.5 rounded-sm bg-light-secondary text-light-on-secondary truncate">4 Sessions</span>
+              </button>
+              <button type="button" onclick="selectDay(&#39;Monday, Dec 7&#39;, &#39;CS LAB Practical Session at Lab 3B · 17:00&#39;)" class="min-h-20 p-2 border-r border-b border-light-outline-variant hover:bg-light-surface-container-low text-left flex flex-col gap-1">
+                <span class="font-mono text-label-sm">7</span>
+                <span class="font-mono text-label-sm px-1.5 py-0.5 rounded-sm bg-icy-blue text-light-on-tertiary-container truncate">CS LAB</span>
+              </button>
+              <div class="min-h-20 p-2 border-r border-b border-light-outline-variant font-mono text-label-sm">8</div>
+              <button type="button" onclick="selectDay(&#39;Wednesday, Dec 9&#39;, &#39;EE LAB Report 4 Due at 23:59&#39;)" class="min-h-20 p-2 border-r border-b border-light-outline-variant hover:bg-light-surface-container-low text-left flex flex-col gap-1">
+                <span class="font-mono text-label-sm">9</span>
+                <span class="font-mono text-label-sm px-1.5 py-0.5 rounded-sm bg-pale-sky text-light-on-secondary-container truncate">EE LAB</span>
+              </button>
+              <button type="button" onclick="selectDay(&#39;Thursday, Dec 10&#39;, &#39;EC1102 TA Final Review · Hertz 208 at 17:00&#39;)" class="min-h-20 p-2 border-r border-b border-light-outline-variant hover:bg-light-surface-container-low text-left flex flex-col gap-1">
+                <span class="font-mono text-label-sm">10</span>
+                <span class="font-mono text-label-sm px-1.5 py-0.5 rounded-sm bg-icy-blue text-light-on-tertiary-container truncate">EC1102 Rev</span>
+              </button>
+              <div class="min-h-20 p-2 border-r border-b border-light-outline-variant font-mono text-label-sm">11</div>
+              <button type="button" onclick="selectDay(&#39;Saturday, Dec 12&#39;, &#39;ES1101 Impact Brief Due at 18:00&#39;)" class="min-h-20 p-2 border-r border-b border-light-outline-variant hover:bg-light-surface-container-low text-left flex flex-col gap-1">
+                <span class="font-mono text-label-sm">12</span>
+                <span class="font-mono text-label-sm px-1.5 py-0.5 rounded-sm bg-pale-sky text-light-on-secondary-container truncate">ES1101</span>
+              </button>
+
+              <!-- Week 3 (Dec 13 - Dec 19) -->
+              <div class="min-h-20 p-2 border-r border-b border-light-outline-variant font-mono text-label-sm">13</div>
+              <div class="min-h-20 p-2 border-r border-b border-light-outline-variant font-mono text-label-sm">14</div>
+              <div class="min-h-20 p-2 border-r border-b border-light-outline-variant font-mono text-label-sm">15</div>
+              <button type="button" onclick="selectDay(&#39;Wednesday, Dec 16&#39;, &#39;MA1102 Final Exam · Euler Hall Auditorium at 09:00&#39;)" class="min-h-20 p-2 border-r border-b border-light-outline-variant hover:bg-light-surface-container-low text-left flex flex-col gap-1">
+                <span class="font-mono text-label-sm">16</span>
+                <span class="font-mono text-label-sm px-1.5 py-0.5 rounded-sm bg-light-error-container text-light-on-error-container truncate">MA1102 Exam</span>
+              </button>
+              <div class="min-h-20 p-2 border-r border-b border-light-outline-variant font-mono text-label-sm">17</div>
+              <button type="button" onclick="selectDay(&#39;Friday, Dec 18&#39;, &#39;CS1101 Final Exam · Turing Hall 302 at 13:30&#39;)" class="min-h-20 p-2 border-r border-b border-light-outline-variant hover:bg-light-surface-container-low text-left flex flex-col gap-1">
+                <span class="font-mono text-label-sm">18</span>
+                <span class="font-mono text-label-sm px-1.5 py-0.5 rounded-sm bg-light-error-container text-light-on-error-container truncate">CS1101 Exam</span>
+              </button>
+              <div class="min-h-20 p-2 border-r border-b border-light-outline-variant font-mono text-label-sm">19</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right: Selected Day & Activity Manager -->
+        <aside aria-label="Selected day summary" class="lg:col-span-4 bg-light-surface-container-lowest border border-light-outline-variant rounded p-6 flex flex-col gap-5">
+          <div class="border-b border-light-outline-variant pb-4 flex flex-col gap-1">
+            <span class="font-mono text-label-sm text-light-secondary">Day Breakdown</span>
+            <h2 id="selected-day-title" class="font-headline text-title-lg text-light-on-surface">Sunday, Dec 6</h2>
+            <p id="selected-day-note" class="font-body text-body-sm text-light-on-surface-variant">MA1102, EE1101, CS1101 lectures · EE LAB at 16:00</p>
+          </div>
+
+          <div class="flex flex-col gap-3">
+            <h3 class="font-label text-label-md text-light-on-surface">Activities &amp; deadlines checklist</h3>
+            <label class="flex items-start gap-3 p-3 rounded border border-light-outline-variant bg-light-surface cursor-pointer">
+              <input type="checkbox" checked class="mt-0.5 rounded-sm border-light-outline text-light-primary focus:ring-0">
+              <div>
+                <div class="font-label text-label-md text-light-on-surface">Review Laplace Transform Notes</div>
+                <div class="font-mono text-label-sm text-light-on-surface-variant">MA1102 · 15:30</div>
+              </div>
+            </label>
+            <label class="flex items-start gap-3 p-3 rounded border border-light-outline-variant bg-light-surface cursor-pointer">
+              <input type="checkbox" class="mt-0.5 rounded-sm border-light-outline text-light-primary focus:ring-0">
+              <div>
+                <div class="font-label text-label-md text-light-on-surface">Finalize EE LAB RLC Plots</div>
+                <div class="font-mono text-label-sm text-light-on-surface-variant">Due Dec 9 · 23:59</div>
+              </div>
+            </label>
+            <label class="flex items-start gap-3 p-3 rounded border border-light-outline-variant bg-light-surface cursor-pointer">
+              <input type="checkbox" class="mt-0.5 rounded-sm border-light-outline text-light-primary focus:ring-0">
+              <div>
+                <div class="font-label text-label-md text-light-on-surface">EE Lab Bench Session</div>
+                <div class="font-mono text-label-sm text-light-on-surface-variant">EE LAB · 16:00 – 17:30</div>
+              </div>
+            </label>
+          </div>
+        </aside>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Add Activity Modal -->
+  <div id="activity-modal" class="hidden fixed inset-0 z-50 bg-light-inverse-surface/50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="activity-modal-title">
+    <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded w-full max-w-md p-6 flex flex-col gap-5">
+      <div class="flex items-center justify-between">
+        <h2 id="activity-modal-title" class="font-headline text-title-lg text-light-on-surface">Add activity or deadline</h2>
+        <button type="button" onclick="closeActivityModal()" aria-label="Close modal" class="w-8 h-8 rounded border border-light-outline-variant flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="flex flex-col gap-3">
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-md text-light-on-surface">Type</span>
+          <select class="rounded border-light-outline-variant bg-light-surface text-body-md text-light-on-surface">
+            <option>Assignment Deadline</option>
+            <option>Campus Activity / Study Group</option>
+            <option>Exam Reminder</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-md text-light-on-surface">Title</span>
+          <input type="text" placeholder="e.g., MA1102 Problem Set 6" class="rounded border-light-outline-variant bg-light-surface text-body-md text-light-on-surface">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-md text-light-on-surface">Date</span>
+          <input type="date" value="2026-12-11" class="rounded border-light-outline-variant bg-light-surface text-body-md text-light-on-surface">
+        </label>
+      </div>
+      <div class="flex justify-end gap-3">
+        <button type="button" onclick="closeActivityModal()" class="px-4 py-2 rounded border border-light-outline-variant text-label-lg font-label text-light-on-surface">Cancel</button>
+        <button type="button" onclick="closeActivityModal(); showToast(&#39;Added to your December calendar!&#39;);" class="px-4 py-2 rounded bg-light-secondary text-light-on-secondary text-label-lg font-label">Save to calendar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Unified Search Command Palette Modal (Ctrl + K) -->
+  <div id="unified-search-modal" class="hidden fixed inset-0 z-50 bg-light-inverse-surface/50 flex items-start justify-center p-4 pt-16 sm:pt-24" role="dialog" aria-modal="true" aria-labelledby="unified-search-label" onclick="if(event.target===this) closeUnifiedSearch()">
+    <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded w-full max-w-2xl overflow-hidden flex flex-col">
+      <div class="flex items-center gap-3 px-4 py-3 border-b border-light-outline-variant">
+        <span class="material-symbols-outlined text-[20px] text-light-secondary shrink-0" aria-hidden="true">search</span>
+        <label id="unified-search-label" for="unified-search-input" class="sr-only">Search everything in Scholar Notes</label>
+        <input id="unified-search-input" type="search" oninput="filterUnifiedSearch()" placeholder="Search notes, PDFs, subjects, notices, deadlines..." class="flex-1 bg-transparent border-0 p-0 text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+        <button type="button" onclick="closeUnifiedSearch()" class="px-2 py-0.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-mono text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Esc</button>
+      </div>
+      <div class="divide-y divide-light-outline-variant max-h-96 overflow-y-auto">
+        <a href="../pdf-viewer/PdfViewer.html" class="search-item flex items-center justify-between gap-3 px-4 py-3 hover:bg-light-surface-container-low transition-colors">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="material-symbols-outlined text-[18px] text-light-secondary shrink-0" aria-hidden="true">description</span>
+            <div class="min-w-0">
+              <div class="font-title text-title-md text-light-on-surface truncate">Week 9: Laplace Transforms &amp; Convolution</div>
+              <div class="font-mono text-label-sm text-light-on-surface-variant truncate">MA1102 · Class Notes · Demo PDF Viewer</div>
+            </div>
+          </div>
+          <span class="font-mono text-label-sm px-2 py-0.5 rounded-sm bg-pale-sky text-light-on-secondary-container shrink-0">PDF</span>
+        </a>
+        <a href="../subject-notes/SubjectNotes.html" class="search-item flex items-center justify-between gap-3 px-4 py-3 hover:bg-light-surface-container-low transition-colors">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="material-symbols-outlined text-[18px] text-light-secondary shrink-0" aria-hidden="true">functions</span>
+            <div class="min-w-0">
+              <div class="font-title text-title-md text-light-on-surface truncate">Engineering Mathematics II (MA1102)</div>
+              <div class="font-mono text-label-sm text-light-on-surface-variant truncate">Subject · 14 files · 94% attendance</div>
+            </div>
+          </div>
+          <span class="font-mono text-label-sm px-2 py-0.5 rounded-sm bg-light-surface-container text-light-on-surface-variant shrink-0">Subject</span>
+        </a>
+        <a href="../notice-board/NoticeBoard.html" class="search-item flex items-center justify-between gap-3 px-4 py-3 hover:bg-light-surface-container-low transition-colors">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="material-symbols-outlined text-[18px] text-light-error shrink-0" aria-hidden="true">campaign</span>
+            <div class="min-w-0">
+              <div class="font-title text-title-md text-light-on-surface truncate">MA1102 Final Exam Details — Euler Hall Auditorium</div>
+              <div class="font-mono text-label-sm text-light-on-surface-variant truncate">Notice Board · Dec 16 · 09:00</div>
+            </div>
+          </div>
+          <span class="font-mono text-label-sm px-2 py-0.5 rounded-sm bg-light-error-container text-light-on-error-container shrink-0">Exam</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-6 right-6 z-50 bg-light-inverse-surface text-light-inverse-on-surface px-4 py-2.5 rounded font-body text-body-sm">
+    Action complete
+  </div>
+
+  <script>
+    function openUnifiedSearch() {
+      const modal = document.getElementById('unified-search-modal');
+      modal.classList.remove('hidden');
+      const input = document.getElementById('unified-search-input');
+      if (input) { input.value = ''; filterUnifiedSearch(); setTimeout(() => input.focus(), 20); }
+    }
+    function closeUnifiedSearch() { document.getElementById('unified-search-modal').classList.add('hidden'); }
+    function filterUnifiedSearch() {
+      const q = (document.getElementById('unified-search-input').value || '').toLowerCase();
+      document.querySelectorAll('#unified-search-modal .search-item').forEach(item => {
+        item.classList.toggle('hidden', !item.textContent.toLowerCase().includes(q));
+      });
+    }
+    document.addEventListener('keydown', function (e) {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        const modal = document.getElementById('unified-search-modal');
+        if (modal.classList.contains('hidden')) openUnifiedSearch();
+        else closeUnifiedSearch();
+      } else if (e.key === 'Escape') { closeUnifiedSearch(); }
+    });
+
+    function toggleAuth(signedIn) {
+      if (!signedIn) {
+        try { localStorage.setItem('scholar_notes_signed_in', 'false'); } catch (e) {}
+        window.location.href = '../sign-in/SignIn.html';
+      }
+    }
+
+    function selectDay(title, note) {
+      document.getElementById('selected-day-title').textContent = title;
+      document.getElementById('selected-day-note').textContent = note;
+    }
+
+    function openActivityModal() {
+      document.getElementById('activity-modal').classList.remove('hidden');
+    }
+    function closeActivityModal() {
+      document.getElementById('activity-modal').classList.add('hidden');
+    }
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+  </script>
+
+
+</body></html>

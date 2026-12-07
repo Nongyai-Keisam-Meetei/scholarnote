@@ -1,0 +1,6 @@
+{
+  "name": "Scholar Notes",
+  "description": "Collaborative university study workspace for subject notes, PDFs, rich-text LaTeX editing, notice board bulletins, calendar planning, and class attendance tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
